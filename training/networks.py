@@ -1,3 +1,6 @@
+# Copyright (c) 2024 Nick Huang, Aaron Gokaslan, Volodymyr Kuleshov, James Tompkin
+# SPDX-License-Identifier: MIT (the full text is in R3GAN/LICENSE)
+
 import torch
 import torch.nn as nn
 import copy
