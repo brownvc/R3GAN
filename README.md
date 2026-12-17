@@ -1,5 +1,15 @@
 ## The GAN is dead; long live the GAN! A Modern Baseline GAN (R3GAN)<br><sub>Official PyTorch implementation of the NeurIPS 2024 paper</sub>
 
+> **New: R3GAN2 (NeurIPS 2026).** [Magnitude-preserving Discriminators Enable Efficient GANs](https://arxiv.org/abs/2612.25388) takes R3GAN to class-conditional ImageNet 256×256.
+> [Code](https://github.com/brownvc/R3GAN2) · [Weights](https://huggingface.co/collections/brownvc/r3gan2) · [Project page](https://visual.cs.brown.edu/r3gan2)
+>
+> **Try it in your browser:** the [ImageNet GANdscape](https://visual.cs.brown.edu/projects/r3gan2-webpage/map.html) generates ImageNet images in real time on your own GPU with WebGPU, with no installation, and lets you explore the model's classes on a map.
+>
+> - On ImageNet 256×256, R3GAN's FID plateaus early in training while its discriminator's activation magnitudes grow by orders of magnitude. R3GAN2 redesigns the network layers to preserve activation magnitudes, and most of the gain comes from the discriminator. The loss is R3GAN's.
+> - ImageNet 256×256 in FLUX.2 latents: FID 2.12 with 17M parameters, 1.60 with 61M and 1.52 with 131M. Each sample takes one network evaluation, and the discriminator uses no pretrained features.
+> - In pixel space: FFHQ 256×256 FID 2.19 (R3GAN: 2.76) and CIFAR-10 FID 1.65 (R3GAN: 2.00), with both models measured the same way.
+> - Training steps run 14–60× faster with custom CUDA kernels. A plain-PyTorch version is included for reading and modifying.
+
 ![Teaser image](./doc/teaser.png)
 
 **The GAN is dead; long live the GAN! A Modern Baseline GAN**<br>
