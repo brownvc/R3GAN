@@ -1,14 +1,6 @@
 ## The GAN is dead; long live the GAN! A Modern Baseline GAN (R3GAN)<br><sub>Official PyTorch implementation of the NeurIPS 2024 paper</sub>
 
-> **New: R3GAN2 (NeurIPS 2026).** [Magnitude-preserving Discriminators Enable Efficient GANs](https://arxiv.org/abs/2612.25388) takes R3GAN to class-conditional ImageNet 256×256.
-> [Code](https://github.com/brownvc/R3GAN2) · [Weights](https://huggingface.co/collections/brownvc/r3gan2) · [Project page](https://visual.cs.brown.edu/r3gan2)
->
-> **Try it in your browser:** the [ImageNet GANdscape](https://visual.cs.brown.edu/projects/r3gan2-webpage/map.html) generates ImageNet images in real time on your own GPU with WebGPU, with no installation, and lets you explore the model's classes on a map.
->
-> - On ImageNet 256×256, R3GAN's FID plateaus early in training while its discriminator's activation magnitudes grow by orders of magnitude. R3GAN2 redesigns the network layers to preserve activation magnitudes, and most of the gain comes from the discriminator. The loss is R3GAN's.
-> - ImageNet 256×256 in FLUX.2 latents: FID 2.12 with 17M parameters, 1.60 with 61M and 1.52 with 131M. Each sample takes one network evaluation, and the discriminator uses no pretrained features.
-> - In pixel space: FFHQ 256×256 FID 2.19 (R3GAN: 2.76) and CIFAR-10 FID 1.65 (R3GAN: 2.00), with both models measured the same way.
-> - Training steps run 14–60× faster with custom CUDA kernels. A plain-PyTorch version is included for reading and modifying.
+> **New:** R3GAN2 (NeurIPS 2026) redesigns R3GAN's layers to preserve activation magnitudes, chiefly in the discriminator. With only 17M parameters, it reaches FID 2.12 on ImageNet 256×256 in a single network evaluation (1.52 with 131M). [Try it in your browser](https://visual.cs.brown.edu/projects/r3gan2-webpage/map.html), or see [R3GAN2](#r3gan2-neurips-2026) below.
 
 ![Teaser image](./doc/teaser.png)
 
@@ -23,6 +15,28 @@ HuggingFace: https://huggingface.co/papers/2501.05441
 
 <br>
 Abstract: There is a widely-spread claim that GANs are difficult to train, and GAN architectures in the literature are littered with empirical tricks. We provide evidence against this claim and build a modern GAN baseline in a more principled manner. First, we derive a well-behaved regularized relativistic GAN loss that addresses issues of mode dropping and non-convergence that were previously tackled via a bag of ad-hoc tricks. We analyze our loss mathematically and prove that it admits local convergence guarantees, unlike most existing relativistic losses. Second, this loss allows us to discard all ad-hoc tricks and replace outdated backbones used in common GANs with modern architectures. Using StyleGAN2 as an example, we present a roadmap of simplification and modernization that results in a new minimalist baseline. Despite being simple, our approach surpasses StyleGAN2 on FFHQ, ImageNet, CIFAR, and Stacked MNIST datasets, and compares favorably against state-of-the-art GANs and diffusion models.
+
+## R3GAN2 (NeurIPS 2026)
+
+[Magnitude-preserving Discriminators Enable Efficient GANs](https://arxiv.org/abs/2612.25388) redesigns R3GAN's layers to preserve activation magnitudes, chiefly in the discriminator. This takes R3GAN to class-conditional ImageNet 256×256.
+
+- Code: https://github.com/brownvc/R3GAN2
+- Weights: https://huggingface.co/collections/brownvc/r3gan2
+- Project page: https://visual.cs.brown.edu/r3gan2
+
+### Try it in your browser
+
+The [ImageNet GANdscape](https://visual.cs.brown.edu/projects/r3gan2-webpage/map.html) generates ImageNet images in real time on your own GPU with WebGPU, with no installation, and lets you explore the model's classes on a map.
+
+### What changed
+
+On ImageNet 256×256, R3GAN's FID plateaus early in training while its discriminator's activation magnitudes grow by orders of magnitude. R3GAN2 redesigns the network layers to preserve activation magnitudes, and most of the gain comes from the discriminator. The loss is R3GAN's.
+
+### Results
+
+- ImageNet 256×256 in FLUX.2 latents: FID 2.12 with 17M parameters, 1.60 with 61M and 1.52 with 131M. Each sample takes one network evaluation, and the discriminator uses no pretrained features.
+- In pixel space: FFHQ 256×256 FID 2.19 (R3GAN: 2.76) and CIFAR-10 FID 1.65 (R3GAN: 2.00), with both models measured the same way.
+- Training steps run 14–60× faster with custom CUDA kernels. A plain-PyTorch version is included for reading and modifying.
 
 ## Requirements
 
